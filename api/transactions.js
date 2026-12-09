@@ -1,16 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getTransactions = void 0;
-const { faker } = require("@faker-js/faker");
+const mock = require("./mock-utils");
 const transactionList = [];
 const transactionCount = 20;
 for (let i = 0; i < transactionCount; i++) {
     transactionList.push({
-        orderId: faker.string.uuid(),
-        status: faker.helpers.arrayElement(['success', 'pending']),
-        timestamp: faker.date.past().getTime(),
-        username: faker.person.fullName(),
-        price: parseFloat(faker.finance.amount({ min: 1000, max: 15000, dec: 2 }))
+        orderId: mock.uuid(),
+        status: mock.arrayElement(['success', 'pending']),
+        timestamp: mock.pastTimestamp(),
+        username: mock.fullName(),
+        price: mock.amount(1000, 15000, 2)
     });
 }
 const getTransactions = (req, res) => {

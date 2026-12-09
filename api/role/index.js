@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getRoutes = exports.deleteRole = exports.updateRole = exports.createRole = exports.getRoles = void 0;
-const { faker } = require("@faker-js/faker");
+const mock = require("../mock-utils");
 const routes_1 = require("./routes");
 const routes = [...routes_1.constantRoutes, ...routes_1.asyncRoutes];
 const roles = [
@@ -48,7 +48,7 @@ const createRole = (req, res) => {
     return res.json({
         code: 20000,
         data: {
-            key: faker.number.int({ min: 3, max: 10000 })
+            key: mock.randomInt(3, 10000)
         }
     });
 };

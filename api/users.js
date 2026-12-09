@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteUser = exports.updateUser = exports.getUserByName = exports.getUserInfo = exports.getUsers = exports.logout = exports.login = exports.register = void 0;
-const { faker } = require("@faker-js/faker");
+const mock = require("./mock-utils");
 const userList = [
     {
         id: 0,
@@ -30,13 +30,13 @@ const userCount = 100;
 for (let i = 2; i < userCount; i++) {
     userList.push({
         id: i,
-        username: 'user_' + faker.string.alphanumeric(9),
-        password: faker.string.alphanumeric(20),
-        name: faker.person.fullName(),
-        avatar: faker.image.url(),
-        introduction: faker.lorem.sentence(20),
-        email: faker.internet.email(),
-        phone: faker.phone.number(),
+        username: 'user_' + mock.alphanumeric(9),
+        password: mock.alphanumeric(20),
+        name: mock.fullName(),
+        avatar: mock.imageUrl(),
+        introduction: mock.sentence(20),
+        email: mock.email(),
+        phone: mock.phoneNumber(),
         roles: ['visitor']
     });
 }

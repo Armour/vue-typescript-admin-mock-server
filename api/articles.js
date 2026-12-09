@@ -1,27 +1,27 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getPageviews = exports.deleteArticle = exports.updateArticle = exports.createArticle = exports.getArticle = exports.getArticles = void 0;
-const { faker } = require("@faker-js/faker");
+const mock = require("./mock-utils");
 const articleList = [];
 const articleCount = 100;
 const mockFullContent = '<p>I am testing data, I am testing data.</p><p><img src="https://wpimg.wallstcn.com/4c69009c-0fd4-4153-b112-6cb53d1cf943"></p>';
 for (let i = 0; i < articleCount; i++) {
     articleList.push({
         id: i,
-        status: faker.helpers.arrayElement(['published', 'draft']),
-        title: faker.lorem.sentence({ min: 6, max: 10 }),
-        abstractContent: faker.lorem.sentences(2),
+        status: mock.arrayElement(['published', 'draft']),
+        title: mock.sentence(6, 10),
+        abstractContent: mock.sentences(2),
         fullContent: mockFullContent,
-        sourceURL: faker.internet.url(),
-        imageURL: faker.image.url(),
-        timestamp: faker.date.past().getTime(),
-        platforms: [faker.helpers.arrayElement(['a-platform', 'b-platform', 'c-platform'])],
-        disableComment: faker.datatype.boolean(),
-        importance: faker.number.int({ min: 1, max: 3 }),
-        author: faker.person.fullName(),
-        reviewer: faker.person.fullName(),
-        type: faker.helpers.arrayElement(['CN', 'US', 'JP', 'EU']),
-        pageviews: faker.number.int({ min: 300, max: 500 })
+        sourceURL: mock.url(),
+        imageURL: mock.imageUrl(),
+        timestamp: mock.pastTimestamp(),
+        platforms: [mock.arrayElement(['a-platform', 'b-platform', 'c-platform'])],
+        disableComment: mock.boolean(),
+        importance: mock.randomInt(1, 3),
+        author: mock.fullName(),
+        reviewer: mock.fullName(),
+        type: mock.arrayElement(['CN', 'US', 'JP', 'EU']),
+        pageviews: mock.randomInt(300, 500)
     });
 }
 const getArticles = (req, res) => {
