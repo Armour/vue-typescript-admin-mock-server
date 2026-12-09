@@ -1,29 +1,27 @@
 {
-  "name": "vue-typescript-admin-mock",
-  "version": "1.0.0",
+  "name": "vue-typescript-admin-mock-server",
+  "version": "1.1.0",
   "private": true,
   "author": "Chong Guo <armourcy@gmail.com>",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
-    "mock": "node api/index.js"
+    "mock": "node api/index.js",
+    "test": "node scripts/smoke-test.js"
   },
   "dependencies": {
-    "@types/compression": "^1.7.0",
-    "@types/cors": "^2.8.10",
-    "@types/express": "^4.17.11",
-    "@types/faker": "^5.5.1",
-    "@types/morgan": "^1.9.2",
-    "@types/yamljs": "^0.2.31",
-    "compression": "^1.7.4",
-    "cors": "^2.8.5",
-    "express": "^4.17.1",
-    "faker": "^5.5.3",
-    "morgan": "^1.10.0",
-    "swagger-routes-express": "^3.3.0",
-    "tslib": "^2.2.0",
-    "yamljs": "^0.3.0"
+    "@faker-js/faker": "^10.6.0",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "js-yaml": "^4.1.0",
+    "morgan": "^1.12.1",
+    "swagger-routes-express": "^3.3.3",
+    "tslib": "^2.8.1"
   },
   "bugs": {
-    "url": "https://github.com/armour/vue-typescript-admin-mock/issues"
+    "url": "https://github.com/Armour/vue-typescript-admin-mock-server/issues"
   },
   "keywords": [
     "mock",
@@ -34,6 +32,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/armour/vue-typescript-admin-mock.git"
+    "url": "git+https://github.com/Armour/vue-typescript-admin-mock-server.git"
   }
 }

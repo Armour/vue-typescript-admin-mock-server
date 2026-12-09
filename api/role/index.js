@@ -1,8 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getRoutes = exports.deleteRole = exports.updateRole = exports.createRole = exports.getRoles = void 0;
-const tslib_1 = require("tslib");
-const faker_1 = tslib_1.__importDefault(require("faker"));
+const { faker } = require("@faker-js/faker");
 const routes_1 = require("./routes");
 const routes = [...routes_1.constantRoutes, ...routes_1.asyncRoutes];
 const roles = [
@@ -49,7 +48,7 @@ const createRole = (req, res) => {
     return res.json({
         code: 20000,
         data: {
-            key: faker_1.default.datatype.number({ min: 3, max: 10000 })
+            key: faker.number.int({ min: 3, max: 10000 })
         }
     });
 };

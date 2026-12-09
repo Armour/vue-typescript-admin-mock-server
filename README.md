@@ -4,11 +4,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Template from jarvis](https://img.shields.io/badge/Hi-Jarvis-ff69b4.svg)](https://github.com/Armour/Jarvis)
 
-Mock server for [vue-typecript-admin-template](https://github.com/Armour/vue-typescript-admin-template) project
+Mock server for [vue-typescript-admin-template](https://github.com/Armour/vue-typescript-admin-template) project
 
 ## Demo link
 
-[Demo](https://vue-typescript-admin-mock-server.armour.now.sh/mock-api/v1/transactions) (used by vue-typecript-admin-template)
+[Demo](https://vue-typescript-admin-mock-server-armour.vercel.app/mock-api/v1/transactions) (used by vue-typescript-admin-template)
 
 ## Overview
 
@@ -68,6 +68,12 @@ Then you can set up the server:
 
 ```bash
 yarn mock # OR npm run mock
+```
+
+To run the API smoke tests:
+
+```bash
+yarn test # OR npm test
 ```
 
 or use the `vercel dev` command.

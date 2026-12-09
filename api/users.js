@@ -1,8 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteUser = exports.updateUser = exports.getUserByName = exports.getUserInfo = exports.getUsers = exports.logout = exports.login = exports.register = void 0;
-const tslib_1 = require("tslib");
-const faker_1 = tslib_1.__importDefault(require("faker"));
+const { faker } = require("@faker-js/faker");
 const userList = [
     {
         id: 0,
@@ -31,13 +30,13 @@ const userCount = 100;
 for (let i = 2; i < userCount; i++) {
     userList.push({
         id: i,
-        username: 'user_' + faker_1.default.random.alphaNumeric(9),
-        password: faker_1.default.random.alphaNumeric(20),
-        name: faker_1.default.name.findName(),
-        avatar: faker_1.default.image.imageUrl(),
-        introduction: faker_1.default.lorem.sentence(20),
-        email: faker_1.default.internet.email(),
-        phone: faker_1.default.phone.phoneNumber(),
+        username: 'user_' + faker.string.alphanumeric(9),
+        password: faker.string.alphanumeric(20),
+        name: faker.person.fullName(),
+        avatar: faker.image.url(),
+        introduction: faker.lorem.sentence(20),
+        email: faker.internet.email(),
+        phone: faker.phone.number(),
         roles: ['visitor']
     });
 }
@@ -61,7 +60,7 @@ const login = (req, res) => {
     }
     return res.status(400).json({
         code: 50004,
-        messaege: 'Invalid User'
+        message: 'Invalid User'
     });
 };
 exports.login = login;
@@ -109,7 +108,7 @@ const getUserByName = (req, res) => {
     }
     return res.status(400).json({
         code: 50004,
-        messaege: 'Invalid User'
+        message: 'Invalid User'
     });
 };
 exports.getUserByName = getUserByName;
@@ -128,7 +127,7 @@ const updateUser = (req, res) => {
     }
     return res.status(400).json({
         code: 50004,
-        messaege: 'Invalid User'
+        message: 'Invalid User'
     });
 };
 exports.updateUser = updateUser;

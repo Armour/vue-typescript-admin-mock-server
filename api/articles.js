@@ -1,28 +1,27 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getPageviews = exports.deleteArticle = exports.updateArticle = exports.createArticle = exports.getArticle = exports.getArticles = void 0;
-const tslib_1 = require("tslib");
-const faker_1 = tslib_1.__importDefault(require("faker"));
+const { faker } = require("@faker-js/faker");
 const articleList = [];
 const articleCount = 100;
 const mockFullContent = '<p>I am testing data, I am testing data.</p><p><img src="https://wpimg.wallstcn.com/4c69009c-0fd4-4153-b112-6cb53d1cf943"></p>';
 for (let i = 0; i < articleCount; i++) {
     articleList.push({
         id: i,
-        status: faker_1.default.random.arrayElement(['published', 'draft']),
-        title: faker_1.default.lorem.sentence(6, 10),
-        abstractContent: faker_1.default.lorem.sentences(2),
+        status: faker.helpers.arrayElement(['published', 'draft']),
+        title: faker.lorem.sentence({ min: 6, max: 10 }),
+        abstractContent: faker.lorem.sentences(2),
         fullContent: mockFullContent,
-        sourceURL: faker_1.default.internet.url(),
-        imageURL: faker_1.default.image.imageUrl(),
-        timestamp: faker_1.default.date.past().getTime(),
-        platforms: [faker_1.default.random.arrayElement(['a-platform', 'b-platform', 'c-platform'])],
-        disableComment: faker_1.default.datatype.boolean(),
-        importance: faker_1.default.datatype.number({ min: 1, max: 3 }),
-        author: faker_1.default.name.findName(),
-        reviewer: faker_1.default.name.findName(),
-        type: faker_1.default.random.arrayElement(['CN', 'US', 'JP', 'EU']),
-        pageviews: faker_1.default.datatype.number({ min: 300, max: 500 })
+        sourceURL: faker.internet.url(),
+        imageURL: faker.image.url(),
+        timestamp: faker.date.past().getTime(),
+        platforms: [faker.helpers.arrayElement(['a-platform', 'b-platform', 'c-platform'])],
+        disableComment: faker.datatype.boolean(),
+        importance: faker.number.int({ min: 1, max: 3 }),
+        author: faker.person.fullName(),
+        reviewer: faker.person.fullName(),
+        type: faker.helpers.arrayElement(['CN', 'US', 'JP', 'EU']),
+        pageviews: faker.number.int({ min: 300, max: 500 })
     });
 }
 const getArticles = (req, res) => {

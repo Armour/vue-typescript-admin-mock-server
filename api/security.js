@@ -6,7 +6,7 @@ const accessTokenAuth = (req, res, next) => {
     if (!accessToken) {
         return res.status(401).json({
             code: 50001,
-            messaege: 'Invalid Access Token'
+            message: 'Invalid Access Token'
         });
     }
     next();
